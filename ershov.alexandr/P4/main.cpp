@@ -26,7 +26,7 @@ namespace ershov
 
     for (size_t i = 0; i < alphabet_size; ++i)
     {
-      char current = static_cast<char>('a' + i);
+      const char current = static_cast<char>('a' + i);
       if (counts[i] > top1)
       {
         top3 = top2;
@@ -52,19 +52,19 @@ namespace ershov
 
     if (c1 > c2)
     {
-      char tmp = c1;
+      const char tmp = c1;
       c1 = c2;
       c2 = tmp;
     }
     if (c2 > c3)
     {
-      char tmp = c2;
+      const char tmp = c2;
       c2 = c3;
       c3 = tmp;
     }
     if (c1 > c2)
     {
-      char tmp = c1;
+      const char tmp = c1;
       c1 = c2;
       c2 = tmp;
     }
@@ -82,11 +82,11 @@ int main()
 
   while (std::cin.get(ch) && ch != '\n')
   {
-    unsigned char uch = static_cast<unsigned char>(ch);
+    const unsigned char uch = static_cast<unsigned char>(ch);
     if (std::isalpha(uch))
     {
-      char lower = static_cast<char>(std::tolower(uch));
-      size_t idx = static_cast<size_t>(lower - 'a');
+      const char lower = static_cast<char>(std::tolower(uch));
+      const size_t idx = static_cast<size_t>(lower - 'a');
       if (counts[idx] == 0)
       {
         unique_letters++;
