@@ -1,67 +1,72 @@
 #include <iostream>
+#include <cctype>
 
 namespace ershov
 {
-  class Letter
+  void findMissing(const int* counts, size_t alphabet_size)
   {
-  public:
-    char name;
-    int count;
-
-    Letter():
-      name(0),
-      count(0)
-    {}
-  };
-
-  void findMissing(Letter* line)
-  {
-    for (char s = 'a'; s <= 'z'; s++)
+    for (size_t i = 0; i < alphabet_size; ++i)
     {
-      const Letter* p = line;
-
-      while (p->name != '\0' && p->name != s)
+      if (counts[i] == 0)
       {
-        p++;
-      }
-
-      if (p->name == '\0')
-      {
-        std::cout << s;
+        std::cout << static_cast<char>('a' + i);
       }
     }
-
     std::cout << "\n";
   }
 
-  void topThree(const Letter* line, int index)
+  void topThree(const int* counts, size_t alphabet_size)
   {
-    int top1 = 0, top2 = 0, top3 = 0;
-    char c1 = 0, c2 = 0, c3 = 0;
+    int top1 = 0;
+    int top2 = 0;
+    int top3 = 0;
+    char c1 = 0;
+    char c2 = 0;
+    char c3 = 0;
 
-    for (int i = 0; i < index; ++i)
+    for (size_t i = 0; i < alphabet_size; ++i)
     {
-      if (line[i].count > top1)
+      char current = static_cast<char>('a' + i);
+      if (counts[i] > top1)
       {
         top3 = top2;
         top2 = top1;
-        top1 = line[i].count;
+        top1 = counts[i];
         c3 = c2;
         c2 = c1;
-        c1 = line[i].name;
+        c1 = current;
       }
-      else if (line[i].count > top2)
+      else if (counts[i] > top2)
       {
         top3 = top2;
-        top2 = line[i].count;
+        top2 = counts[i];
         c3 = c2;
-        c2 = line[i].name;
+        c2 = current;
       }
-      else if (line[i].count > top3)
+      else if (counts[i] > top3)
       {
-        top3 = line[i].count;
-        c3 = line[i].name;
+        top3 = counts[i];
+        c3 = current;
       }
+    }
+
+    if (c1 > c2)
+    {
+      char tmp = c1;
+      c1 = c2;
+      c2 = tmp;
+    }
+    if (c2 > c3)
+    {
+      char tmp = c2;
+      c2 = c3;
+      c3 = tmp;
+    }
+    if (c1 > c2)
+    {
+      char tmp = c1;
+      c1 = c2;
+      c2 = tmp;
     }
 
     std::cout << c1 << c2 << c3 << "\n";
@@ -70,52 +75,34 @@ namespace ershov
 
 int main()
 {
-  const size_t max_size = 1000;
-  ershov::Letter input_buffer[max_size];
-  size_t index = 0;
+  const size_t alphabet_size = 26;
+  int counts[alphabet_size] = {};
+  size_t unique_letters = 0;
   char ch = 0;
 
   while (std::cin.get(ch) && ch != '\n')
   {
-    if (index < max_size - 1 && std::isalpha(ch))
+    unsigned char uch = static_cast<unsigned char>(ch);
+    if (std::isalpha(uch))
     {
-      if (ch >= 'A' && ch <= 'Z')
+      char lower = static_cast<char>(std::tolower(uch));
+      size_t idx = static_cast<size_t>(lower - 'a');
+      if (counts[idx] == 0)
       {
-        ch = ch + ('a' - 'A');
+        unique_letters++;
       }
-
-      for (size_t i = 0; i < index; ++i)
-      {
-        if (input_buffer[i].name == ch)
-        {
-          input_buffer[i].count += 1;
-          break;
-        }
-      }
-
-      if (input_buffer[index].count == 0)
-      {
-        input_buffer[index].name = ch;
-        input_buffer[index].count += 1;
-        index++;
-      }
+      counts[idx]++;
     }
   }
 
-  if (index >= max_size - 1 && std::cin.get(ch) && ch != '\n')
+  if (unique_letters < 3)
   {
-    std::cerr << "Invalid input: length limit\n";
+    std::cerr << "Invalid input: incorrect input\n";
     return 1;
   }
 
-  if (index < 3)
-  {
-    std::cerr << "Invalid input: incorrent input\n";
-    return 1;
-  }
-
-  ershov::findMissing(input_buffer);
-  ershov::topThree(input_buffer, index);
+  ershov::findMissing(counts, alphabet_size);
+  ershov::topThree(counts, alphabet_size);
 
   return 0;
 }
