@@ -1,11 +1,10 @@
-#include <iostream>
-#include <iomanip>
-#include <algorithm>
-#include <stdexcept>
 #include "shape.hpp"
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <stdexcept>
 
-void scaleShapeAroundPoint(Shape* shape, const point_t& origin, double factor)
-{
+void scaleShapeAroundPoint(Shape *shape, const point_t &origin, double factor) {
   if (factor <= 0.0) {
     throw std::invalid_argument("Scale factor must be positive");
   }
@@ -22,8 +21,7 @@ void scaleShapeAroundPoint(Shape* shape, const point_t& origin, double factor)
   shape->move(dx * (1.0 - factor), dy * (1.0 - factor));
 }
 
-rectangle_t getTotalFrameRect(const Shape* const* shapes, size_t count)
-{
+rectangle_t getTotalFrameRect(const Shape *const *shapes, size_t count) {
   rectangle_t first = shapes[0]->getFrameRect();
   double minX = first.pos.x - first.width / 2.0;
   double maxX = first.pos.x + first.width / 2.0;
@@ -38,15 +36,10 @@ rectangle_t getTotalFrameRect(const Shape* const* shapes, size_t count)
     maxY = std::max(maxY, r.pos.y + r.height / 2.0);
   }
 
-  return {
-    maxX - minX,
-    maxY - minY,
-    { (minX + maxX) / 2.0, (minY + maxY) / 2.0 }
-  };
+  return {maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
 }
 
-void printShapesInfo(const Shape* const* shapes, size_t count)
-{
+void printShapesInfo(const Shape *const *shapes, size_t count) {
   double totalArea = 0.0;
   for (size_t i = 0; i < count; ++i) {
     double area = shapes[i]->getArea();
@@ -56,28 +49,27 @@ void printShapesInfo(const Shape* const* shapes, size_t count)
     std::cout << "Shape #" << i + 1 << ": "
               << "Area = " << area << ", "
               << "FrameRect = [width: " << frame.width
-              << ", height: " << frame.height
-              << ", center: (" << frame.pos.x << ", " << frame.pos.y << ")]\n";
+              << ", height: " << frame.height << ", center: (" << frame.pos.x
+              << ", " << frame.pos.y << ")]\n";
   }
 
   rectangle_t totalFrame = getTotalFrameRect(shapes, count);
   std::cout << "Total Area = " << totalArea << "\n";
   std::cout << "Total FrameRect = [width: " << totalFrame.width
-            << ", height: " << totalFrame.height
-            << ", center: (" << totalFrame.pos.x << ", " << totalFrame.pos.y << ")]\n";
+            << ", height: " << totalFrame.height << ", center: ("
+            << totalFrame.pos.x << ", " << totalFrame.pos.y << ")]\n";
 }
 
-int main()
-{
+int main() {
   std::cout << std::fixed << std::setprecision(3);
 
   try {
-    Rectangle rect({ 4.0, 2.0, { 1.0, 1.0 } });
-    Ellipse ellipse(3.0, 2.0, { 0.0, -3.0 });
-    Bubble bubble(5.0, { 2.0, 2.0 }, { 3.0, 2.0 });
+    Rectangle rect({4.0, 2.0, {1.0, 1.0}});
+    Ellipse ellipse(3.0, 2.0, {0.0, -3.0});
+    Bubble bubble(5.0, {2.0, 2.0}, {3.0, 2.0});
 
     const size_t count = 3;
-    Shape* shapes[count] = { &rect, &ellipse, &bubble };
+    Shape *shapes[count] = {&rect, &ellipse, &bubble};
 
     std::cout << "Before scaling:\n";
     printShapesInfo(shapes, count);
@@ -97,7 +89,7 @@ int main()
       return 1;
     }
 
-    point_t scaleCenter{ scaleX, scaleY };
+    point_t scaleCenter{scaleX, scaleY};
     for (size_t i = 0; i < count; ++i) {
       scaleShapeAroundPoint(shapes[i], scaleCenter, factor);
     }
@@ -105,7 +97,7 @@ int main()
     std::cout << "\nAfter scaling:\n";
     printShapesInfo(shapes, count);
 
-  } catch (const std::exception& e) {
+  } catch (const std::exception &e) {
     std::cerr << "Error: " << e.what() << "\n";
     return 1;
   }
