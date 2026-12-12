@@ -3,8 +3,17 @@
 
 namespace ershov
 {
-  constexpr double PI = 3.14159265358979323846;
-  constexpr double DIAMETER_MULTIPLIER = 2.0;
+  constexpr double pi = 3.14159;
+  constexpr double diameter_multiplier = 2.0;
+
+  void Shape::scale(double factor)
+  {
+    if (factor <= 0.0)
+    {
+      throw std::invalid_argument("Scale factor must be positive");
+    }
+    scaleUnsafely(factor);
+  }
 
   Rectangle::Rectangle(const rectangle_t& rect):
     rect_(rect)
@@ -36,19 +45,10 @@ namespace ershov
     rect_.pos.y += dy;
   }
 
-  void Rectangle::scale(double factor)
+  void Rectangle::scaleUnsafely(double factor)
   {
-    if (factor <= 0.0)
-    {
-      throw std::invalid_argument("Scale factor must be positive");
-    }
     rect_.width *= factor;
     rect_.height *= factor;
-  }
-
-  Shape* Rectangle::clone() const
-  {
-    return new Rectangle(*this);
   }
 
   Ellipse::Ellipse(double rx, double ry, const point_t& center):
@@ -64,12 +64,12 @@ namespace ershov
 
   double Ellipse::getArea() const
   {
-    return PI * rx_ * ry_;
+    return pi * rx_ * ry_;
   }
 
   rectangle_t Ellipse::getFrameRect() const
   {
-    return {DIAMETER_MULTIPLIER * rx_, DIAMETER_MULTIPLIER * ry_, center_};
+    return {diameter_multiplier * rx_, diameter_multiplier * ry_, center_};
   }
 
   void Ellipse::move(const point_t& target)
@@ -83,19 +83,10 @@ namespace ershov
     center_.y += dy;
   }
 
-  void Ellipse::scale(double factor)
+  void Ellipse::scaleUnsafely(double factor)
   {
-    if (factor <= 0.0)
-    {
-      throw std::invalid_argument("Scale factor must be positive");
-    }
     rx_ *= factor;
     ry_ *= factor;
-  }
-
-  Shape* Ellipse::clone() const
-  {
-    return new Ellipse(*this);
   }
 
   Bubble::Bubble(double radius, const point_t& geom_center, const point_t& figure_center):
@@ -119,12 +110,12 @@ namespace ershov
 
   double Bubble::getArea() const
   {
-    return PI * radius_ * radius_;
+    return pi * radius_ * radius_;
   }
 
   rectangle_t Bubble::getFrameRect() const
   {
-    return {DIAMETER_MULTIPLIER * radius_, DIAMETER_MULTIPLIER * radius_, geom_center_};
+    return {diameter_multiplier * radius_, diameter_multiplier * radius_, geom_center_};
   }
 
   void Bubble::move(const point_t& target)
@@ -144,22 +135,13 @@ namespace ershov
     geom_center_.y += dy;
   }
 
-  void Bubble::scale(double factor)
+  void Bubble::scaleUnsafely(double factor)
   {
-    if (factor <= 0.0)
-    {
-      throw std::invalid_argument("Scale factor must be positive");
-    }
     const double dx = geom_center_.x - figure_center_.x;
     const double dy = geom_center_.y - figure_center_.y;
 
     radius_ *= factor;
     geom_center_.x = figure_center_.x + dx * factor;
     geom_center_.y = figure_center_.y + dy * factor;
-  }
-
-  Shape* Bubble::clone() const
-  {
-    return new Bubble(*this);
   }
 }

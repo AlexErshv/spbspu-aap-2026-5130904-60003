@@ -1,17 +1,26 @@
 #include <iostream>
+#include <stdexcept>
 #include "../common/shape.hpp"
 
 namespace ershov
 {
-  constexpr double HALF_DIVISOR = 2.0;
+  constexpr double half_divisor = 2.0;
+
+  void clearShapes(Shape** shapes, size_t count) noexcept
+  {
+    if (!shapes)
+    {
+      return;
+    }
+    for (size_t i = 0; i < count; ++i)
+    {
+      delete shapes[i];
+    }
+    delete[] shapes;
+  }
 
   void scaleShapeAroundPoint(Shape* shape, const point_t& origin, double factor)
   {
-    if (factor <= 0.0)
-    {
-      throw std::invalid_argument("Scale factor must be positive");
-    }
-
     const point_t frame_before = shape->getFrameRect().pos;
     shape->move(origin);
     const point_t frame_at_origin = shape->getFrameRect().pos;
@@ -26,18 +35,18 @@ namespace ershov
   rectangle_t getTotalFrameRect(const Shape* const* shapes, size_t count)
   {
     const rectangle_t first = shapes[0]->getFrameRect();
-    double min_x = first.pos.x - first.width / HALF_DIVISOR;
-    double max_x = first.pos.x + first.width / HALF_DIVISOR;
-    double min_y = first.pos.y - first.height / HALF_DIVISOR;
-    double max_y = first.pos.y + first.height / HALF_DIVISOR;
+    double min_x = first.pos.x - first.width / half_divisor;
+    double max_x = first.pos.x + first.width / half_divisor;
+    double min_y = first.pos.y - first.height / half_divisor;
+    double max_y = first.pos.y + first.height / half_divisor;
 
     for (size_t i = 1; i < count; ++i)
     {
       const rectangle_t r = shapes[i]->getFrameRect();
-      const double left = r.pos.x - r.width / HALF_DIVISOR;
-      const double right = r.pos.x + r.width / HALF_DIVISOR;
-      const double bottom = r.pos.y - r.height / HALF_DIVISOR;
-      const double top = r.pos.y + r.height / HALF_DIVISOR;
+      const double left = r.pos.x - r.width / half_divisor;
+      const double right = r.pos.x + r.width / half_divisor;
+      const double bottom = r.pos.y - r.height / half_divisor;
+      const double top = r.pos.y + r.height / half_divisor;
 
       if (left < min_x)
       {
@@ -57,7 +66,7 @@ namespace ershov
       }
     }
 
-    const point_t center = {(min_x + max_x) / HALF_DIVISOR, (min_y + max_y) / HALF_DIVISOR};
+    const point_t center = {(min_x + max_x) / half_divisor, (min_y + max_y) / half_divisor};
     return {max_x - min_x, max_y - min_y, center};
   }
 
@@ -83,6 +92,9 @@ namespace ershov
 
 int main()
 {
+  const size_t count = 3;
+  ershov::Shape** shapes = nullptr;
+
   try
   {
     constexpr double rect_w = 4.0;
@@ -101,12 +113,10 @@ int main()
     constexpr double bubble_fx = 3.0;
     constexpr double bubble_fy = 2.0;
 
-    ershov::Rectangle rect({rect_w, rect_h, {rect_x, rect_y}});
-    ershov::Ellipse ellipse(ellipse_rx, ellipse_ry, {ellipse_x, ellipse_y});
-    ershov::Bubble bubble(bubble_r, {bubble_gx, bubble_gy}, {bubble_fx, bubble_fy});
-
-    const size_t count = 3;
-    ershov::Shape* shapes[count] = {&rect, &ellipse, &bubble};
+    shapes = new ershov::Shape*[count]{};
+    shapes[0] = new ershov::Rectangle({rect_w, rect_h, {rect_x, rect_y}});
+    shapes[1] = new ershov::Ellipse(ellipse_rx, ellipse_ry, {ellipse_x, ellipse_y});
+    shapes[2] = new ershov::Bubble(bubble_r, {bubble_gx, bubble_gy}, {bubble_fx, bubble_fy});
 
     std::cout << "Before scaling:\n";
     ershov::printShapesInfo(shapes, count);
@@ -118,13 +128,8 @@ int main()
     std::cout << "\nEnter scaling center and scale factor: ";
     if (!(std::cin >> scale_x >> scale_y >> factor))
     {
+      ershov::clearShapes(shapes, count);
       std::cerr << "Error: Invalid input format\n";
-      return 1;
-    }
-
-    if (factor <= 0.0)
-    {
-      std::cerr << "Error: Scale factor must be positive\n";
       return 1;
     }
 
@@ -139,10 +144,11 @@ int main()
   }
   catch (const std::exception& e)
   {
+    ershov::clearShapes(shapes, count);
     std::cerr << "Error: " << e.what() << "\n";
     return 1;
   }
 
+  ershov::clearShapes(shapes, count);
   return 0;
 }
-
