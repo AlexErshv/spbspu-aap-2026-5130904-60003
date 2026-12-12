@@ -113,12 +113,12 @@ int main()
     constexpr double bubble_fx = 3.0;
     constexpr double bubble_fy = 2.0;
 
-    shapes = new ershov::Shape*[count]{};
+    shapes = new ershov::Shape*[count]();
     shapes[0] = new ershov::Rectangle({rect_w, rect_h, {rect_x, rect_y}});
     shapes[1] = new ershov::Ellipse(ellipse_rx, ellipse_ry, {ellipse_x, ellipse_y});
     shapes[2] = new ershov::Bubble(bubble_r, {bubble_gx, bubble_gy}, {bubble_fx, bubble_fy});
 
-    std::cout << "Before scaling:\n";
+    std::cout << "Before:\n";
     ershov::printShapesInfo(shapes, count);
 
     double scale_x = 0.0;
@@ -139,7 +139,7 @@ int main()
       ershov::scaleShapeAroundPoint(shapes[i], scale_center, factor);
     }
 
-    std::cout << "\nAfter scaling:\n";
+    std::cout << "\nAfter:\n";
     ershov::printShapesInfo(shapes, count);
   }
   catch (const std::exception& e)
