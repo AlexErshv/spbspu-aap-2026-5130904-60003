@@ -1,5 +1,5 @@
 #include <iostream>
-#include <shape.hpp>
+#include "../common/shape.hpp"
 
 namespace ershov
 {
