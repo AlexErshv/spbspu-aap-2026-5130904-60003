@@ -37,3 +37,8 @@ void sardanov::Rectangle::scaleUnsafely(double factor)
   rect_.width *= factor;
   rect_.height *= factor;
 }
+
+sardanov::Shape* sardanov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

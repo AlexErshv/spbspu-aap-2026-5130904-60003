@@ -46,3 +46,8 @@ void sardanov::Xquare::scaleUnsafely(double factor)
 {
   side_ *= factor;
 }
+
+sardanov::Shape* sardanov::Xquare::clone() const
+{
+  return new Xquare(*this);
+}
