@@ -94,31 +94,32 @@ int main()
     const std::size_t diamond_position = 1;
 
     kovalenko::CompositeShape shapes;
-    kovalenko::Shape* const rect = new kovalenko::Rectangle(
-        {rectangle_x, rectangle_y}, rectangle_width, rectangle_height);
+    kovalenko::Shape* const rect =
+      new kovalenko::Rectangle({rectangle_x, rectangle_y}, rectangle_width, rectangle_height);
     try {
       shapes.append(rect);
-    } catch (...) {
+    }
+    catch (...) {
       delete rect;
       throw;
     }
-    kovalenko::Shape* const square = new kovalenko::Square(
-        {square_x, square_y }, square_side);
+    kovalenko::Shape* const square = new kovalenko::Square({square_x, square_y}, square_side);
     try {
       shapes.preappend(square);
-    } catch (...) {
+    }
+    catch (...) {
       delete square;
       throw;
     }
-    kovalenko::Shape* const diamond = new kovalenko::Diamond(
-        {diamond_x, diamond_y}, diamond_horizontal, diamond_vertical);
+    kovalenko::Shape* const diamond =
+      new kovalenko::Diamond({diamond_x, diamond_y}, diamond_horizontal, diamond_vertical);
     try {
       shapes.add(diamond_position, diamond);
-    } catch (...) {
+    }
+    catch (...) {
       delete diamond;
       throw;
     }
-
     std::cout << "Before scaling:\n";
     kovalenko::printShapes(shapes);
 
