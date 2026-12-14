@@ -15,6 +15,7 @@ namespace sardanov
     virtual void move(const point_t& pos) = 0;
     virtual void move(double dx, double dy) = 0;
     virtual void scaleUnsafely(double factor) = 0;
+    virtual Shape* clone() const = 0;
     void scale(double factor);
   };
 }

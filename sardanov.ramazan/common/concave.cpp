@@ -78,3 +78,8 @@ void sardanov::Concave::scaleUnsafely(double factor)
   b_ = scalePoint(b_, center_, factor);
   c_ = scalePoint(c_, center_, factor);
 }
+
+sardanov::Shape* sardanov::Concave::clone() const
+{
+  return new Concave(*this);
+}

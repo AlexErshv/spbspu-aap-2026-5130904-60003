@@ -1,37 +1,23 @@
-#include <algorithm>
-#include <cmath>
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
 
-#include "concave.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
-#include "xquare.hpp"
+#include "../common/concave.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/shape.hpp"
+#include "../common/xquare.hpp"
 
 namespace sardanov
 {
   namespace
   {
-    const double half = 0.5;
-
     void deleteShapes(Shape* const* shapes, std::size_t size)
     {
       for (std::size_t i = 0; i < size; ++i)
       {
         delete shapes[i];
       }
-    }
-
-    void scaleShape(Shape& shape, const point_t& point, double factor)
-    {
-      const point_t before = shape.getFrameRect().pos;
-      shape.move(point.x - before.x, point.y - before.y);
-      shape.scale(factor);
-      const point_t after = shape.getFrameRect().pos;
-      const double dx = point.x + (factor * (before.x - point.x)) - after.x;
-      const double dy = point.y + (factor * (before.y - point.y)) - after.y;
-      shape.move(dx, dy);
     }
 
     void scaleAll(Shape* const* shapes, std::size_t size, const point_t& point, double factor)
@@ -44,26 +30,12 @@ namespace sardanov
 
     rectangle_t getOverallFrameRect(const Shape* const* shapes, std::size_t size)
     {
-      const rectangle_t first = shapes[0]->getFrameRect();
-      double l = first.pos.x - (first.width * half);
-      double r = first.pos.x + (first.width * half);
-      double dw = first.pos.y - (first.height * half);
-      double up = first.pos.y + (first.height * half);
+      rectangle_t overall = shapes[0]->getFrameRect();
       for (std::size_t i = 1; i < size; ++i)
       {
-        const rectangle_t frame = shapes[i]->getFrameRect();
-        l = std::min(l, frame.pos.x - (frame.width * half));
-        r = std::max(r, frame.pos.x + (frame.width * half));
-        dw = std::min(dw, frame.pos.y - (frame.height * half));
-        up = std::max(up, frame.pos.y + (frame.height * half));
+        overall = uniteFrameRects(overall, shapes[i]->getFrameRect());
       }
-      return {r - l, up - dw, {(l + r) * half, (dw + up) * half}};
-    }
-
-    void printFrameRect(const rectangle_t& frame)
-    {
-      std::cout << "Width: " << frame.width << ", Height: " << frame.height;
-      std::cout << ", Center: (" << frame.pos.x << ", " << frame.pos.y << ")\n";
+      return overall;
     }
 
     void printShapes(const Shape* const* shapes, std::size_t size)
