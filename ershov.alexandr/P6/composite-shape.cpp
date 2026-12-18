@@ -88,7 +88,7 @@ namespace ershov
     {
       return;
     }
-    Shape** new_shapes = new Shape*[new_cap];
+    Shape** const new_shapes = new Shape*[new_cap];
     for (size_t i = 0; i < size_; ++i)
     {
       new_shapes[i] = shapes_[i];
@@ -111,7 +111,7 @@ namespace ershov
       capacity_ = 0;
       return;
     }
-    Shape** new_shapes = new Shape*[size_];
+    Shape** const new_shapes = new Shape*[size_];
     for (size_t i = 0; i < size_; ++i)
     {
       new_shapes[i] = shapes_[i];
@@ -127,7 +127,7 @@ namespace ershov
     {
       throw std::out_of_range("Index is out of range");
     }
-    Shape* copy = shape.clone();
+    Shape* const copy = shape.clone();
     try
     {
       if (size_ == capacity_)
