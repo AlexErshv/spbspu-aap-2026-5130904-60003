@@ -6,15 +6,10 @@ namespace ershov
 {
   void scaleCompositeAroundPoint(CompositeShape& composite, const point_t& origin, double factor)
   {
-    if (factor <= 0.0)
-    {
-      throw std::invalid_argument("Scale factor must be positive");
-    }
     if (composite.empty())
     {
       return;
     }
-
     const point_t frame_before = composite.getFrameRect().pos;
     composite.move(origin);
     const point_t frame_at_origin = composite.getFrameRect().pos;
@@ -30,21 +25,18 @@ namespace ershov
   {
     for (size_t i = 0; i < composite.size(); ++i)
     {
-      const Shape& current = composite.at(i);
-      const double area = current.getArea();
-      const rectangle_t frame = current.getFrameRect();
+      const Shape& shape = composite.at(i);
+      const double area = shape.getArea();
+      const rectangle_t frame = shape.getFrameRect();
 
       std::cout << "Shape #" << i + 1 << ": Area = " << area << ", FrameRect = [width: " << frame.width
                 << ", height: " << frame.height << ", center: (" << frame.pos.x << ", " << frame.pos.y << ")]\n";
     }
 
-    if (!composite.empty())
-    {
-      const rectangle_t total_frame = composite.getFrameRect();
-      std::cout << "Total Area = " << composite.getArea() << "\n";
-      std::cout << "Total FrameRect = [width: " << total_frame.width << ", height: " << total_frame.height
-                << ", center: (" << total_frame.pos.x << ", " << total_frame.pos.y << ")]\n";
-    }
+    const rectangle_t total_frame = composite.getFrameRect();
+    std::cout << "Total Area = " << composite.getArea() << "\n";
+    std::cout << "Total FrameRect = [width: " << total_frame.width << ", height: " << total_frame.height
+              << ", center: (" << total_frame.pos.x << ", " << total_frame.pos.y << ")]\n";
   }
 }
 
@@ -68,16 +60,12 @@ int main()
     constexpr double bubble_fx = 3.0;
     constexpr double bubble_fy = 2.0;
 
-    const ershov::Rectangle rect({rect_w, rect_h, {rect_x, rect_y}});
-    const ershov::Ellipse ellipse(ellipse_rx, ellipse_ry, {ellipse_x, ellipse_y});
-    const ershov::Bubble bubble(bubble_r, {bubble_gx, bubble_gy}, {bubble_fx, bubble_fy});
-
     ershov::CompositeShape composite;
-    composite.append(&rect);
-    composite.append(&bubble);
-    composite.add(&ellipse, 1);
+    composite.append(ershov::Rectangle({rect_w, rect_h, {rect_x, rect_y}}));
+    composite.append(ershov::Ellipse(ellipse_rx, ellipse_ry, {ellipse_x, ellipse_y}));
+    composite.preappend(ershov::Bubble(bubble_r, {bubble_gx, bubble_gy}, {bubble_fx, bubble_fy}));
 
-    std::cout << "Before scaling:\n";
+    std::cout << "Before:\n";
     ershov::printCompositeInfo(composite);
 
     double scale_x = 0.0;
@@ -91,16 +79,10 @@ int main()
       return 1;
     }
 
-    if (factor <= 0.0)
-    {
-      std::cerr << "Error: Scale factor must be positive\n";
-      return 1;
-    }
-
     const ershov::point_t scale_center = {scale_x, scale_y};
     ershov::scaleCompositeAroundPoint(composite, scale_center, factor);
 
-    std::cout << "\nAfter scaling:\n";
+    std::cout << "\nAfter:\n";
     ershov::printCompositeInfo(composite);
   }
   catch (const std::exception& e)
@@ -111,3 +93,4 @@ int main()
 
   return 0;
 }
+

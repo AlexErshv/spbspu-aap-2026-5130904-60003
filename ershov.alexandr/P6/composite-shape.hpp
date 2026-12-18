@@ -17,9 +17,9 @@ namespace ershov
     CompositeShape& operator=(const CompositeShape& other);
     CompositeShape& operator=(CompositeShape&& other) noexcept;
 
-    void append(const Shape* shape);
-    void preappend(const Shape* shape);
-    void add(const Shape* shape, size_t index);
+    void append(const Shape& shape);
+    void preappend(const Shape& shape);
+    void add(size_t index, const Shape& shape);
 
     Shape& first();
     const Shape& first() const;
@@ -37,9 +37,13 @@ namespace ershov
     void clear() noexcept;
 
     size_t size() const noexcept;
+    size_t capacity() const noexcept;
     bool empty() const noexcept;
 
-    double getArea() const;
+    void reserve(size_t new_cap);
+    void shrink();
+
+    double getArea() const noexcept;
     rectangle_t getFrameRect() const;
     void move(const point_t& target);
     void move(double dx, double dy);
@@ -48,9 +52,9 @@ namespace ershov
   private:
     Shape** shapes_;
     size_t size_;
-
-    void swap(CompositeShape& other) noexcept;
+    size_t capacity_;
   };
 }
 
 #endif
+
