@@ -32,6 +32,11 @@ void kovalenko::Square::move(double dx, double dy)
   pos_.y += dy;
 }
 
+kovalenko::Shape* kovalenko::Square::clone() const
+{
+  return new Square(*this);
+}
+
 void kovalenko::Square::doScale(double factor)
 {
   side_ *= factor;

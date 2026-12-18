@@ -12,6 +12,7 @@ namespace kovalenko {
     rectangle_t getFrameRect() const override;
     void move(const point_t& new_pos) override;
     void move(double dx, double dy) override;
+    Shape* clone() const override;
 
   private:
     void doScale(double factor) override;

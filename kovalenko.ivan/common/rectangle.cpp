@@ -33,6 +33,11 @@ void kovalenko::Rectangle::move(double dx, double dy)
   pos_.y += dy;
 }
 
+kovalenko::Shape* kovalenko::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+
 void kovalenko::Rectangle::doScale(double factor)
 {
   width_ *= factor;

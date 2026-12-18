@@ -3,11 +3,11 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "base-types.hpp"
-#include "diamond.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
-#include "square.hpp"
+#include "../common/base-types.hpp"
+#include "../common/diamond.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
+#include "../common/square.hpp"
 
 namespace kovalenko {
   const int input_error_code = 1;

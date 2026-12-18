@@ -39,6 +39,11 @@ void kovalenko::Diamond::move(double dx, double dy)
   pos_.y += dy;
 }
 
+kovalenko::Shape* kovalenko::Diamond::clone() const
+{
+  return new Diamond(*this);
+}
+
 void kovalenko::Diamond::doScale(double factor)
 {
   horizontal_diagonal_ *= factor;
