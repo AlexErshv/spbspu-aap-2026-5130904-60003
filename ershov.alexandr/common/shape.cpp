@@ -1,4 +1,4 @@
-#include "shape.hpp"
+#include <shape.hpp>
 #include <stdexcept>
 
 namespace ershov
@@ -51,6 +51,11 @@ namespace ershov
     rect_.height *= factor;
   }
 
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
+
   Ellipse::Ellipse(double rx, double ry, const point_t& center):
     rx_(rx),
     ry_(ry),
@@ -87,6 +92,11 @@ namespace ershov
   {
     rx_ *= factor;
     ry_ *= factor;
+  }
+
+  Shape* Ellipse::clone() const
+  {
+    return new Ellipse(*this);
   }
 
   Bubble::Bubble(double radius, const point_t& geom_center, const point_t& figure_center):
@@ -143,5 +153,10 @@ namespace ershov
     radius_ *= factor;
     geom_center_.x = figure_center_.x + dx * factor;
     geom_center_.y = figure_center_.y + dy * factor;
+  }
+
+  Shape* Bubble::clone() const
+  {
+    return new Bubble(*this);
   }
 }
